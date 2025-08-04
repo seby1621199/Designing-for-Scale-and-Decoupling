@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+option csharp_namespace = "SchedulerService.Protos";
+
+message TaskModelMessage {
+  int32 id = 1;
+  bool isRunning = 2;
+}
+
+service TaskManager {
+  rpc AddTask (TaskModelMessage) returns (AddTaskReply);
+  rpc GetAllTasks (Empty) returns (TaskListReply);
+  rpc GetRunningTasksV2 (Empty) returns (TaskListReply);
+  rpc UpdateTaskRunning (UpdateTaskRequest) returns (AddTaskReply);
+  rpc DeleteTask (UpdateTaskRequest) returns (AddTaskReply);
+}
+
+message AddTaskReply {
+  bool success = 1;
+  string message = 2;
+  TaskModelMessage task = 3;
+}
+
+message Empty {}
+
+message TaskListReply {
+  repeated TaskModelMessage tasks = 1;
+}
+
+message UpdateTaskRequest {
+  int32 id = 1;
+  bool isRunning = 2;
+}

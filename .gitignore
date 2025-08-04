@@ -1,0 +1,39 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vs/
+.vs/
+TestResults/
+*.log
+*.tlog
+*.pdb
+*.cache
+*.dbmdl
+*.dbproj.schemaview
+*.vssscc
+*.vspscc
+*.vshost.*
+*.vscode/
+
+# VSCode
+.vscode/
+.history/
+*.code-workspace
+
+# NuGet
+*.nupkg
+# Paket
+.paket/
+paket-files/
+
+# Rider
+.idea/
+*.sln.iml
+
+# Others
+*.DS_Store
+Thumbs.db
